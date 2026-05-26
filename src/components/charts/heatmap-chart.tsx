@@ -61,7 +61,7 @@ export default function HeatmapChart({ timeline, heatmap, color }: HeatmapChartP
               {yLabels.map((label, i) => (
                 <div
                   key={label}
-                  className="h-10 flex items-center justify-end pr-2 text-xs text-gray-400"
+                  className="h-10 flex items-center justify-end pr-2 text-xs text-gray-300"
                 >
                   {label}
                 </div>
@@ -113,7 +113,7 @@ export default function HeatmapChart({ timeline, heatmap, color }: HeatmapChartP
                     {timeline.map((bucket, i) => (
                       <div
                         key={i}
-                        className="flex-1 min-w-[18px] text-center text-[10px] text-gray-500"
+                        className="flex-1 min-w-[18px] text-center text-[10px] text-gray-400"
                       >
                         {i % showEvery === 0 ? bucket.timeLabel : ""}
                       </div>
@@ -125,7 +125,7 @@ export default function HeatmapChart({ timeline, heatmap, color }: HeatmapChartP
           </div>
 
           {/* 图例 */}
-          <div className="flex items-center justify-center gap-6 mt-4 text-xs text-gray-400">
+          <div className="flex items-center justify-center gap-6 mt-4 text-xs text-gray-300">
             {yLabels.map((label, i) => (
               <div key={label} className="flex items-center gap-1.5">
                 <div
@@ -140,7 +140,7 @@ export default function HeatmapChart({ timeline, heatmap, color }: HeatmapChartP
           </div>
 
           {/* 色阶条 */}
-          <div className="flex items-center justify-center gap-2 mt-2 text-xs text-gray-500">
+          <div className="flex items-center justify-center gap-2 mt-2 text-xs text-gray-400">
             <span>少</span>
             <div className="flex h-3 w-32 rounded overflow-hidden">
               {[0, 0.2, 0.4, 0.6, 0.8, 1].map((intensity, i) => (

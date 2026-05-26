@@ -160,8 +160,8 @@ export default function Dashboard() {
       <div className="min-h-screen bg-[#0f1117] flex items-center justify-center">
         <div className="text-center space-y-4">
           <Loader2 className="w-12 h-12 text-[#fb7299] animate-spin mx-auto" />
-          <p className="text-gray-400 text-lg">正在爬取B站动漫数据并分析...</p>
-          <p className="text-gray-500 text-sm">获取视频信息、弹幕数据、进行情感分析</p>
+          <p className="text-gray-200 text-lg">正在爬取B站动漫数据并分析...</p>
+          <p className="text-gray-400 text-sm">获取视频信息、弹幕数据、进行情感分析</p>
         </div>
       </div>
     );
@@ -198,7 +198,7 @@ export default function Dashboard() {
             </div>
             <div>
               <h1 className="text-xl font-bold">B站动漫弹幕分析</h1>
-              <p className="text-sm text-gray-400">
+              <p className="text-sm text-gray-300">
                 爬取5部动漫视频信息与弹幕数据，进行情感分析与可视化
               </p>
             </div>
@@ -223,7 +223,7 @@ export default function Dashboard() {
                   <MessageSquare className="w-5 h-5 text-[#fb7299]" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400">总弹幕数</p>
+                  <p className="text-sm text-gray-300">总弹幕数</p>
                   <p className="text-xl font-bold">{formatNumber(globalSummary.totalDanmaku)}</p>
                 </div>
               </div>
@@ -237,7 +237,7 @@ export default function Dashboard() {
                   <TrendingUp className="w-5 h-5 text-[#4ade80]" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400">正面弹幕占比</p>
+                  <p className="text-sm text-gray-300">正面弹幕占比</p>
                   <p className="text-xl font-bold text-[#4ade80]">
                     {((globalSummary.totalPositive / globalSummary.totalDanmaku) * 100).toFixed(1)}%
                   </p>
@@ -253,7 +253,7 @@ export default function Dashboard() {
                   <Flame className="w-5 h-5 text-[#23ade5]" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400">最热门</p>
+                  <p className="text-sm text-gray-300">最热门</p>
                   <p className="text-lg font-bold">{globalSummary.mostPopularAnime}</p>
                 </div>
               </div>
@@ -267,7 +267,7 @@ export default function Dashboard() {
                   <Heart className="w-5 h-5 text-[#fbbf24]" />
                 </div>
                 <div>
-                  <p className="text-sm text-gray-400">最正向口碑</p>
+                  <p className="text-sm text-gray-300">最正向口碑</p>
                   <p className="text-lg font-bold">{globalSummary.mostPositiveAnime}</p>
                 </div>
               </div>
@@ -300,7 +300,7 @@ export default function Dashboard() {
                   <CardTitle className="text-sm leading-tight">{anime.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="p-3 pt-0 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs text-gray-400">
+                  <div className="flex items-center justify-between text-xs text-gray-300">
                     <span className="flex items-center gap-1">
                       <Play className="w-3 h-3" /> {formatNumber(anime.play)}
                     </span>
@@ -308,7 +308,7 @@ export default function Dashboard() {
                       <ThumbsUp className="w-3 h-3" /> {formatNumber(anime.like)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-gray-400">
+                  <div className="flex items-center justify-between text-xs text-gray-300">
                     <span className="flex items-center gap-1">
                       <MessageSquare className="w-3 h-3" /> {formatNumber(anime.danmaku)}
                     </span>
@@ -316,7 +316,7 @@ export default function Dashboard() {
                       <Heart className="w-3 h-3" /> {formatNumber(anime.favorite)}
                     </span>
                   </div>
-                  <div className="text-xs text-gray-500 pt-1 border-t border-white/5">
+                  <div className="text-xs text-gray-400 pt-1 border-t border-white/5">
                     BV: {anime.bvid}
                   </div>
                 </CardContent>
@@ -334,8 +334,8 @@ export default function Dashboard() {
               <span className="text-2xl">{["🌸", "🔥", "⚔️", "🏰", "🕵️"][selectedAnime]}</span>
               {currentAnalysis.anime.title} - 弹幕深度分析
             </h2>
-            <div className="flex items-center gap-2 text-sm text-gray-400">
-              <Badge variant="outline" className="border-white/10 text-gray-300">
+            <div className="flex items-center gap-2 text-sm text-gray-300">
+              <Badge variant="outline" className="border-white/10 text-gray-200">
                 {currentAnalysis.danmakuList.length} 条弹幕
               </Badge>
               <Badge variant="outline" className="border-white/10 text-gray-300">
@@ -368,7 +368,7 @@ export default function Dashboard() {
               <Card className="bg-[#1a1d2e] border-white/5">
                 <CardHeader>
                   <CardTitle className="text-base">弹幕频率曲线（按时间轴）</CardTitle>
-                  <CardDescription className="text-gray-400">
+                  <CardDescription className="text-gray-300">
                     横轴为视频播放时间，纵轴为该时间段内的弹幕数量。峰值处为视频高潮或名场面时刻
                   </CardDescription>
                 </CardHeader>
@@ -385,7 +385,7 @@ export default function Dashboard() {
               <Card className="bg-[#1a1d2e] border-white/5">
                 <CardHeader>
                   <CardTitle className="text-base">弹幕情感热力图</CardTitle>
-                  <CardDescription className="text-gray-400">
+                  <CardDescription className="text-gray-300">
                     横轴为视频时间，纵轴为情感类型，颜色深浅表示弹幕密度。可直观看出各时段观众的情感倾向
                   </CardDescription>
                 </CardHeader>
@@ -403,7 +403,7 @@ export default function Dashboard() {
               <Card className="bg-[#1a1d2e] border-white/5">
                 <CardHeader>
                   <CardTitle className="text-base">弹幕情感分析</CardTitle>
-                  <CardDescription className="text-gray-400">
+                  <CardDescription className="text-gray-300">
                     基于中文情感词典对弹幕进行正/中/负分类，统计各情感占比
                   </CardDescription>
                 </CardHeader>
@@ -421,7 +421,7 @@ export default function Dashboard() {
               <Card className="bg-[#1a1d2e] border-white/5">
                 <CardHeader>
                   <CardTitle className="text-base">高频词汇提取</CardTitle>
-                  <CardDescription className="text-gray-400">
+                  <CardDescription className="text-gray-300">
                     对弹幕文本进行分词和词频统计，提取出现频率最高的关键词
                   </CardDescription>
                 </CardHeader>
@@ -462,7 +462,7 @@ export default function Dashboard() {
                       >
                         {fi + 1}
                       </Badge>
-                      <p className="text-gray-300 leading-relaxed">{focus}</p>
+                      <p className="text-gray-100 leading-relaxed">{focus}</p>
                     </div>
                   ))}
                 </CardContent>
@@ -479,7 +479,7 @@ export default function Dashboard() {
                 <Flame className="w-5 h-5 text-[#fb7299]" />
                 全局高频词 TOP 20（5部动漫汇总）
               </CardTitle>
-              <CardDescription className="text-gray-400">
+              <CardDescription className="text-gray-300">
                 汇总5部动漫所有弹幕中最高频的关键词
               </CardDescription>
             </CardHeader>
@@ -489,16 +489,16 @@ export default function Dashboard() {
                   <Badge
                     key={word.word}
                     variant="outline"
-                    className="border-white/10 text-gray-300 px-3 py-1.5 text-sm"
+                    className="border-white/10 text-gray-200 px-3 py-1.5 text-sm"
                     style={{
                       fontSize: `${Math.max(12, 20 - index * 0.5)}px`,
                       borderColor: index < 3 ? "#fb729950" : index < 8 ? "#23ade530" : "rgba(255,255,255,0.1)",
-                      color: index < 3 ? "#fb7299" : index < 8 ? "#23ade5" : "#9ca3af",
+                      color: index < 3 ? "#fb7299" : index < 8 ? "#23ade5" : "#d1d5db",
                     }}
                   >
-                    <span className="text-gray-500 mr-1">#{index + 1}</span>
+                    <span className="text-gray-400 mr-1">#{index + 1}</span>
                     {word.word}
-                    <span className="text-gray-500 ml-1 text-xs">({word.count})</span>
+                    <span className="text-gray-400 ml-1 text-xs">({word.count})</span>
                   </Badge>
                 ))}
               </div>
@@ -507,7 +507,7 @@ export default function Dashboard() {
         </section>
 
         {/* 页脚 */}
-        <footer className="text-center py-8 text-gray-500 text-sm">
+        <footer className="text-center py-8 text-gray-400 text-sm">
           <p>B站动漫弹幕分析仪表盘 | 数据来源：B站 API 爬取 | 情感分析：中文情感词典</p>
           <p className="mt-1">共分析 {animeList.length} 部动漫，{globalSummary.totalDanmaku} 条弹幕</p>
         </footer>

@@ -33,7 +33,7 @@ export default function WordCloudChart({ words, color }: WordCloudChartProps) {
     <div className="space-y-8">
       {/* 词云模拟 */}
       <div>
-        <h4 className="text-sm font-medium text-gray-400 mb-4">词云图</h4>
+        <h4 className="text-sm font-medium text-gray-200 mb-4">词云图</h4>
         <div className="flex flex-wrap gap-2 justify-center p-6 rounded-lg bg-white/[0.02] border border-white/5 min-h-[200px] items-center">
           {allWords.map((word, index) => {
             const maxCount = allWords[0]?.count || 1;
@@ -63,7 +63,7 @@ export default function WordCloudChart({ words, color }: WordCloudChartProps) {
 
       {/* 柱状图 TOP 20 */}
       <div>
-        <h4 className="text-sm font-medium text-gray-400 mb-2">词频排名 TOP 20</h4>
+        <h4 className="text-sm font-medium text-gray-200 mb-2">词频排名 TOP 20</h4>
         <div className="h-[400px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
@@ -74,14 +74,14 @@ export default function WordCloudChart({ words, color }: WordCloudChartProps) {
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
               <XAxis
                 type="number"
-                stroke="rgba(255,255,255,0.3)"
-                tick={{ fill: "rgba(255,255,255,0.5)", fontSize: 11 }}
+                stroke="rgba(255,255,255,0.4)"
+                tick={{ fill: "rgba(255,255,255,0.8)", fontSize: 11 }}
               />
               <YAxis
                 type="category"
                 dataKey="word"
-                stroke="rgba(255,255,255,0.3)"
-                tick={{ fill: "rgba(255,255,255,0.7)", fontSize: 12 }}
+                stroke="rgba(255,255,255,0.4)"
+                tick={{ fill: "rgba(255,255,255,0.9)", fontSize: 12 }}
                 width={55}
               />
               <Tooltip
@@ -104,7 +104,7 @@ export default function WordCloudChart({ words, color }: WordCloudChartProps) {
                         ? "#23ade5"
                         : index < 15
                         ? "#a78bfa"
-                        : "#6b7280"
+                        : "#9ca3af"
                     }
                     fillOpacity={0.8 + (1 - index / topWords.length) * 0.2}
                   />
@@ -117,7 +117,7 @@ export default function WordCloudChart({ words, color }: WordCloudChartProps) {
 
       {/* 详细词频表 */}
       <div>
-        <h4 className="text-sm font-medium text-gray-400 mb-2">详细词频统计</h4>
+        <h4 className="text-sm font-medium text-gray-200 mb-2">详细词频统计</h4>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           {words.slice(0, 20).map((word, index) => (
             <div
@@ -135,11 +135,11 @@ export default function WordCloudChart({ words, color }: WordCloudChartProps) {
                 >
                   {index + 1}
                 </span>
-                <span className="text-sm text-gray-300">{word.word}</span>
+                <span className="text-sm text-gray-100">{word.word}</span>
               </div>
               <div className="text-right">
-                <span className="text-sm font-medium text-gray-200">{word.count}</span>
-                <span className="text-xs text-gray-500 ml-1">({word.percentage}%)</span>
+                <span className="text-sm font-medium text-white">{word.count}</span>
+                <span className="text-xs text-gray-400 ml-1">({word.percentage}%)</span>
               </div>
             </div>
           ))}

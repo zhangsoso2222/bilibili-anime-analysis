@@ -60,13 +60,13 @@ export default function FrequencyChart({ timeline, color }: FrequencyChartProps)
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
           <XAxis
             dataKey="time"
-            stroke="rgba(255,255,255,0.3)"
-            tick={{ fill: "rgba(255,255,255,0.5)", fontSize: 11 }}
+            stroke="rgba(255,255,255,0.4)"
+            tick={{ fill: "rgba(255,255,255,0.8)", fontSize: 11 }}
             interval={4}
           />
           <YAxis
-            stroke="rgba(255,255,255,0.3)"
-            tick={{ fill: "rgba(255,255,255,0.5)", fontSize: 11 }}
+            stroke="rgba(255,255,255,0.4)"
+            tick={{ fill: "rgba(255,255,255,0.8)", fontSize: 11 }}
           />
           <Tooltip
             contentStyle={{

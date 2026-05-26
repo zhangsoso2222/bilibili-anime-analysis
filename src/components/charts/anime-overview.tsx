@@ -40,8 +40,8 @@ export default function AnimeOverview({ anime, color }: AnimeOverviewProps) {
         className="p-4 rounded-lg border border-white/5"
         style={{ background: `linear-gradient(135deg, ${color}08, ${color}15)` }}
       >
-        <p className="text-gray-300 text-sm">{anime.desc}</p>
-        <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+        <p className="text-gray-100 text-sm">{anime.desc}</p>
+        <div className="flex items-center gap-4 mt-2 text-xs text-gray-400">
           <span>UP主：{anime.owner}</span>
           <span>BV号：{anime.bvid}</span>
         </div>
@@ -56,7 +56,7 @@ export default function AnimeOverview({ anime, color }: AnimeOverviewProps) {
           >
             <stat.icon className="w-4 h-4 mx-auto mb-1" style={{ color: stat.color }} />
             <p className="text-lg font-bold">{formatNumber(stat.value)}</p>
-            <p className="text-xs text-gray-500">{stat.label}</p>
+            <p className="text-xs text-gray-400">{stat.label}</p>
           </div>
         ))}
       </div>

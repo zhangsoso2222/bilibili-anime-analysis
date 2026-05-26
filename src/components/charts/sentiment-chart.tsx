@@ -113,29 +113,29 @@ export default function SentimentChart({ sentiment, danmakuList, color }: Sentim
           <p className="text-3xl font-bold text-[#4ade80]">
             {((sentiment.positive / total) * 100).toFixed(1)}%
           </p>
-          <p className="text-sm text-gray-400 mt-1">正面情感</p>
-          <p className="text-xs text-gray-500">{sentiment.positive} 条</p>
+          <p className="text-sm text-gray-300 mt-1">正面情感</p>
+          <p className="text-xs text-gray-400">{sentiment.positive} 条</p>
         </div>
         <div className="text-center p-4 rounded-lg" style={{ background: "rgba(251,191,36,0.1)" }}>
           <p className="text-3xl font-bold text-[#fbbf24]">
             {((sentiment.neutral / total) * 100).toFixed(1)}%
           </p>
-          <p className="text-sm text-gray-400 mt-1">中性情感</p>
-          <p className="text-xs text-gray-500">{sentiment.neutral} 条</p>
+          <p className="text-sm text-gray-300 mt-1">中性情感</p>
+          <p className="text-xs text-gray-400">{sentiment.neutral} 条</p>
         </div>
         <div className="text-center p-4 rounded-lg" style={{ background: "rgba(248,113,113,0.1)" }}>
           <p className="text-3xl font-bold text-[#f87171]">
             {((sentiment.negative / total) * 100).toFixed(1)}%
           </p>
-          <p className="text-sm text-gray-400 mt-1">负面情感</p>
-          <p className="text-xs text-gray-500">{sentiment.negative} 条</p>
+          <p className="text-sm text-gray-300 mt-1">负面情感</p>
+          <p className="text-xs text-gray-400">{sentiment.negative} 条</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* 饼图 */}
         <div>
-          <h4 className="text-sm font-medium text-gray-400 mb-2">情感占比分布</h4>
+          <h4 className="text-sm font-medium text-gray-200 mb-2">情感占比分布</h4>
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -167,7 +167,7 @@ export default function SentimentChart({ sentiment, danmakuList, color }: Sentim
               </PieChart>
             </ResponsiveContainer>
           </div>
-          <div className="flex justify-center gap-6 text-xs text-gray-400">
+          <div className="flex justify-center gap-6 text-xs text-gray-300">
             {pieData.map((item) => (
               <div key={item.name} className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
@@ -179,19 +179,19 @@ export default function SentimentChart({ sentiment, danmakuList, color }: Sentim
 
         {/* 柱状图 - 按时间段 */}
         <div>
-          <h4 className="text-sm font-medium text-gray-400 mb-2">各时段情感分布</h4>
+          <h4 className="text-sm font-medium text-gray-200 mb-2">各时段情感分布</h4>
           <div className="h-[250px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={barData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
                 <XAxis
                   dataKey="时间段"
-                  stroke="rgba(255,255,255,0.3)"
-                  tick={{ fill: "rgba(255,255,255,0.5)", fontSize: 10 }}
+                  stroke="rgba(255,255,255,0.4)"
+                  tick={{ fill: "rgba(255,255,255,0.8)", fontSize: 10 }}
                 />
                 <YAxis
-                  stroke="rgba(255,255,255,0.3)"
-                  tick={{ fill: "rgba(255,255,255,0.5)", fontSize: 10 }}
+                  stroke="rgba(255,255,255,0.4)"
+                  tick={{ fill: "rgba(255,255,255,0.8)", fontSize: 10 }}
                 />
                 <Tooltip
                   contentStyle={{
@@ -224,7 +224,7 @@ export default function SentimentChart({ sentiment, danmakuList, color }: Sentim
               </div>
             ))}
             {positiveExamples.length === 0 && (
-              <p className="text-sm text-gray-500">暂无正面弹幕</p>
+              <p className="text-sm text-gray-400">暂无正面弹幕</p>
             )}
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function SentimentChart({ sentiment, danmakuList, color }: Sentim
               </div>
             ))}
             {negativeExamples.length === 0 && (
-              <p className="text-sm text-gray-500">暂无负面弹幕</p>
+              <p className="text-sm text-gray-400">暂无负面弹幕</p>
             )}
           </div>
         </div>
@@ -249,7 +249,7 @@ export default function SentimentChart({ sentiment, danmakuList, color }: Sentim
       {/* 情感评分 */}
       <div className="p-4 rounded-lg bg-white/5">
         <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-400">综合情感评分</span>
+          <span className="text-sm text-gray-300">综合情感评分</span>
           <span
             className="text-2xl font-bold"
             style={{
@@ -279,7 +279,7 @@ export default function SentimentChart({ sentiment, danmakuList, color }: Sentim
             }}
           />
         </div>
-        <div className="flex justify-between text-xs text-gray-500 mt-1">
+        <div className="flex justify-between text-xs text-gray-400 mt-1">
           <span>-1 (极端负面)</span>
           <span>0 (中性)</span>
           <span>+1 (极端正面)</span>
